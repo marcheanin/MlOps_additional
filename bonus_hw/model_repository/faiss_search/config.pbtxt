@@ -1,0 +1,49 @@
+name: "faiss_search"
+backend: "python"
+max_batch_size: 0
+
+input [
+    {
+        name: "QUERY_EMBEDDING"
+        data_type: TYPE_FP32
+        dims: [ 384 ]
+    },
+    {
+        name: "TOP_K"
+        data_type: TYPE_INT32
+        dims: [ 1 ]
+        optional: true
+    }
+]
+
+output [
+    {
+        name: "NEIGHBOR_IDS"
+        data_type: TYPE_INT64
+        dims: [ -1 ]
+    },
+    {
+        name: "DISTANCES"
+        data_type: TYPE_FP32
+        dims: [ -1 ]
+    }
+]
+
+instance_group [
+    {
+        count: 1
+        kind: KIND_CPU
+    }
+]
+
+parameters [
+    {
+        key: "faiss_index_path"
+        value: { string_value: "/models/faiss_search/1/faiss_index.bin" }
+    },
+    {
+        key: "default_top_k"
+        value: { string_value: "10" }
+    }
+]
+

@@ -1,0 +1,5 @@
+{
+  "n_samples": 100000,
+  "embedding_dim": 384,
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2"
+}
